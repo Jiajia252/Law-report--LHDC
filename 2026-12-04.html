@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>联慧东城法规觅踪 | 2026年12月4日</title>
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --primary-light: #2c5282;
+    --accent: #c5953b;
+    --accent-light: #f0e0c0;
+    --bg: #f5f3ef;
+    --card-bg: #ffffff;
+    --text: #2d3748;
+    --text-light: #718096;
+    --border: #e2e8f0;
+    --danger-bg: #fff5f5;
+    --danger-border: #fc8181;
+    --danger-text: #c53030;
+    --highlight-bg: #fef3e2;
+    --highlight-border: #f0a030;
+    --info-bg: #ebf8ff;
+    --info-border: #90cdf4;
+    --info-text: #2b6cb0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .header-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .header-subtitle { font-size: 16px; opacity: 0.85; }
+  .header-date { font-size: 14px; opacity: 0.7; margin-top: 12px; }
+
+  .section { margin-bottom: 32px; }
+  .section-title {
+    font-size: 20px; font-weight: 700;
+    color: var(--primary);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .icon { font-size: 24px; }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .overview-item {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .overview-item .num {
+    font-size: 32px; font-weight: 700;
+    color: var(--primary);
+  }
+  .overview-item .label {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+  .overview-item.highlight .num { color: var(--danger-text); }
+
+  .highlight-card {
+    background: var(--highlight-bg);
+    border: 2px solid var(--highlight-border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+  .highlight-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--danger-text);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .highlight-desc {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.8;
+  }
+  .highlight-desc strong { color: var(--danger-text); }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .card-header {
+    background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .card-icon { font-size: 28px; line-height: 1; flex-shrink: 0; }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.5;
+  }
+  .card-tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+    font-weight: 400;
+  }
+  .card-tag.blue { background: var(--info-bg); color: var(--info-text); }
+  .card-tag.red { background: var(--danger-bg); color: var(--danger-text); }
+  .card-body { padding: 16px 20px; }
+  .card-meta {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .card-meta .meta-item strong { color: var(--primary); }
+  .points-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--accent);
+    margin: 8px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .points { list-style: none; }
+  .points li {
+    font-size: 14px;
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .points li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .impact {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--info-bg);
+    border-left: 3px solid var(--info-border);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--info-text);
+  }
+  .impact strong { display: block; margin-bottom: 2px; }
+  .empty-note {
+    background: var(--card-bg);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+  }
+
+  .link-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.15s ease;
+  }
+  .link-card:hover { border-color: var(--accent); }
+  .link-date { font-weight: 700; color: var(--primary); font-size: 14px; flex-shrink: 0; }
+  .link-desc { font-size: 13px; color: var(--text-light); flex: 1; }
+  .link-btn {
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .link-btn:hover { background: var(--primary-light); }
+
+  .source-block {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 13px;
+  }
+  .source-item { margin-bottom: 10px; padding-left: 14px; border-left: 3px solid var(--border); }
+  .source-item .s-name { font-weight: 700; color: var(--primary); }
+  .source-item .s-url { word-break: break-all; color: var(--info-text); }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px; color: #fff; margin: 0 2px; }
+  .tag-search { background: #3182ce; }
+  .tag-fetch { background: #38a169; }
+  .tag-portal { background: #d69e2e; }
+
+  .mini-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .mini-table th, .mini-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  .mini-table th { background: #f7fafc; color: var(--primary); font-weight: 700; }
+
+  .footer {
+    text-align: center;
+    padding: 30px 0 10px;
+    color: var(--text-light);
+    font-size: 13px;
+  }
+  .footer .brand { color: var(--primary); font-weight: 700; }
+
+  @media (max-width: 600px) {
+    .header-title { font-size: 22px; }
+    .link-card { flex-direction: column; align-items: flex-start; }
+    .link-btn { width: 100%; text-align: center; }
+    .mini-table { font-size: 12px; }
+  }
+
+</head>
+<body>
+<div class="container">
+<div class="top-nav" style="margin:0 0 14px;">
+  <a href="index.html" style="display:inline-block;background:#1c4b82;color:#fff;padding:8px 20px;border-radius:22px;font-size:13px;text-decoration:none;font-weight:600;">📑 返回总目录（21期一览 · 支持全文检索）</a>
+</div>
+
+  <div class="header">
+    <div class="header-title">⚖️ 联慧东城法规觅踪</div>
+    <div class="header-subtitle">全国人大法律 · 国务院法规 · 司法解释 · 批复 · 法答网精选答问 每周追踪</div>
+    <div class="header-date">第21期 ｜ 2026年12月4日 ｜ 追踪周期：2026年11月28日 — 2026年12月4日 ｜ 本期提前编制</div>
+  </div>
+
+  <!-- 一、本期概览 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📊</span>一、本期概览</div>
+    <div class="overview-grid">
+      <div class="overview-item">
+        <div class="num">0</div>
+        <div class="label">新公布法律</div>
+      </div>
+      <div class="overview-item highlight">
+        <div class="num">1</div>
+        <div class="label">新发布国务院法规</div>
+      </div>
+      <div class="overview-item">
+        <div class="num">0</div>
+        <div class="label">新发布司法解释</div>
+      </div>
+      <div class="overview-item">
+        <div class="num">0</div>
+        <div class="label">新发布批复</div>
+      </div>
+      <div class="overview-item">
+        <div class="num">0</div>
+        <div class="label">新发布法答网精选答问</div>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="highlight-title">🔥 本期重点关注</div>
+      <div class="highlight-desc">
+        ① <strong>国务院令第852号《跨境赌博防治条例》</strong>（2026年10月23日国务院第100次常务会议通过，11月23日李强总理签署，11月30日公布，<strong>2027年1月1日施行</strong>，7章34条）。首次以专门行政法规对跨境赌博作出全链条规范：明确跨境赌博三类情形（第二条），确立"不得参与、不得组织招揽、不得提供资金与代理推广技术支持"的全面禁令（第三条），建立出境管理、信息治理、资金治理三大治理机制（第二章至第四章），并规定因跨境赌博受行政拘留、刑事处罚人员可被限制出境6个月至3年（第十二条）、旅行社最高可罚100万元（第二十八条）、电信网信及互联网服务提供者最高可罚500万元并可停业吊照（第二十九条）——涉旅游、出境中介、支付结算、互联网平台业务的企业须提前对照自查。
+        <br><br>
+        ② <strong>最高检、公安部联合发布《关于依法加强刑事诉讼查封、扣押、冻结等强制措施监督工作的意见》</strong>（2026年11月20日印发，12月2日公开发布）。系统构建"查扣冻"事前审查、事中监督、事后纠正全流程监督体系，确立合法性与适当性"两项基本原则"，明确"五个并重"，严禁立案前查扣冻、严禁超权限超范围超数额超时限查扣冻，并专章规定当事人及利害关系人权利救济——刑事辩护与涉案财物处置业务的重要新依据。
+      </div>
+    </div>
+  </div>
+
+  <!-- 二、全国人大新公布的法律 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🏛️</span>二、全国人大新公布的法律</div>
+    <div class="empty-note">
+      本期暂无新公布法律。<br>
+      经核实，主席令编号最新仍为第九十一号（2026年11月6日签署，涉及免去李乐成工业和信息化部部长职务），本周（11月28日—12月4日）全国人大常委会未召开会议，无新法律公布。<br>
+      刑事诉讼法修正草案、监狱法（修订草案）、社会救助法等仍在审议中；截至本期发布，全国人大常委会公告及委员长会议尚未公布第二十六次常委会会议的召开时间与议程，按惯例预计12月下旬举行，本刊将持续追踪。
+    </div>
+  </div>
+
+  <!-- 三、国务院新发布的法律法规 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🏢</span>三、国务院新发布的法律法规</div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🎰</span>
+        <div>
+          <div class="card-title">《跨境赌博防治条例》<span class="card-tag red">本期重点</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="meta-item">国务院令：<strong>第852号</strong></span>
+          <span class="meta-item">常务会议通过：<strong>2026年10月23日（第100次）</strong></span>
+          <span class="meta-item">签署日期：<strong>2026年11月23日</strong></span>
+          <span class="meta-item">公布日期：<strong>2026年11月30日</strong></span>
+          <span class="meta-item">施行日期：<strong>2027年1月1日</strong></span>
+          <span class="meta-item">篇幅：<strong>7章34条</strong></span>
+        </div>
+        <div class="points-title">核心要点（已取得全文，标注条文号）</div>
+        <ul class="points">
+          <li><strong>跨境赌博的定义与排除情形（第二条）</strong>：包括①境内通过电话、视频等方式远程投注参与境外赌博场所赌博；②境内通过赌博网站、应用程序等参与境外赌博；③中国公民赴境外参与赌博。在境外进行带有少量财物输赢的娱乐活动不属本条例规定的跨境赌博。</li>
+          <li><strong>全面禁令（第三条）</strong>：任何组织、个人不得参与跨境赌博，不得组织、招揽、引诱中国公民参与，不得为其提供资金服务、代理推广、技术运维等支持协助；禁止利用体育赛事、娱乐游戏等方式实施；不得组织中国公民赴境外从事与赌博相关的工作。</li>
+          <li><strong>治理机制与职责分工（第四条至第七条）</strong>：国务院建立跨境赌博防范治理工作协调机制，公安机关牵头负责；发展改革、电信、文化和旅游、金融管理、海关、网信、移民管理等部门按职责分工负责；加强国际执法司法合作，对针对中国公民招赌吸赌未采取有效措施的国家或地区可依法采取相应措施（第七条）。</li>
+          <li><strong>出境管理（第八条至第十二条）</strong>：防范以务工、商务、旅游、培训名义赴境外参赌；文旅部门会同有关部门确定跨境赌博风险较高区域、场所并采取暂停或终止相关旅游活动等管控措施（第九条）；旅行社、在线旅游经营者不得组织招揽引诱旅游者参赌、不得发布相关旅游产品、不得组团前往相关区域场所（第十条）；因跨境赌博被处以行政拘留、受到刑事处罚的人员，设区的市级以上公安机关可决定自处罚执行完毕之日起6个月至3年内不准其出境（第十二条）。</li>
+          <li><strong>信息治理（第十三条至第十七条）</strong>：防止涉赌信息发布传播；为应用程序提供封装、分发服务须登记并核验开发运营者真实身份信息（第十四条）；禁止为赌博网站提供域名解析、域名跳转、网址链接转换服务（第十五条）；电信业务经营者、互联网服务提供者负涉赌信息监测处置与报告义务（第十六条）。</li>
+          <li><strong>资金治理（第十八条至第二十条）</strong>：重点监管非法平台支付结算、通过虚假贸易虚假交易协助转移资金、利用虚拟货币转移资金等行为（第十八条）；银行、非银行支付机构建立异常账户、可疑交易监测机制并提交可疑交易报告（第十九条）；建立开立企业账户异常情形风险防控与信息共享查询系统（第二十条）。</li>
+          <li><strong>法律责任（第二十六条至第三十三条）</strong>：参赌及相关违法行为依治安管理处罚法第八十二条处罚（第二十六条）；旅行社违反禁令的责令改正、没收违法所得并处2万至20万元罚款，情节严重的责令停业整顿或吊销旅行社业务经营许可证并处20万至100万元罚款（第二十八条）；电信业务经营者、互联网服务提供者违规最高处50万至500万元罚款并可责令停业整顿、关闭网站或应用程序、吊销许可证照（第二十九条）；未尽反洗钱等义务依反洗钱法等处罚（第三十条）。</li>
+        </ul>
+        <div class="impact">
+          <strong>实务影响（以下为企业合规建议，非条文原文）</strong>
+          旅行社、出境中介、支付机构、互联网平台及涉境外业务企业应于2027年1月1日施行前对照条例排查业务链路：旅游产品与团组线路涉赌风险审查、App封装分发实名核验、域名解析跳转服务合规留痕、可疑交易监测与可疑交易报告义务，均需形成可核查的内控制度；个人客户方面，注意参赌人员将被处以治安处罚并可能被限制出境6个月至3年的新后果。
+        </div>
+      </div>
+    </div>
+    <div class="empty-note" style="text-align:left;">
+      📌 附：司法部、公安部负责人已就《跨境赌博防治条例》答记者问（2026年11月30日，司法部官网），明确条例出台背景系补齐人员出境、信息治理、资金治理等环节监管制度短板，做好与刑法及治安管理、出入境、旅游、网络、反洗钱等领域法律法规的衔接。
+    </div>
+  </div>
+
+  <!-- 四、司法解释 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📖</span>四、司法解释</div>
+    <div class="empty-note">
+      本期暂无新增司法解释。<br>
+      最新司法解释仍为法释〔2026〕20号《最高人民法院、最高人民检察院关于办理妨害兴奋剂管理等刑事案件适用法律若干问题的解释》（2026年11月25日签署、11月26日发布，12月1日已施行），本刊第20期已完整收录。<br>
+      ⏰ 施行提醒：法释〔2026〕20号已于2026年12月1日起施行，原法释〔2019〕16号《关于审理走私、非法经营、非法使用兴奋剂刑事案件适用法律若干问题的解释》同日废止。
+    </div>
+  </div>
+
+  <!-- 五、批复 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">✉️</span>五、批复</div>
+    <div class="empty-note">本期暂无新增批复。最新批复仍为法释〔2026〕14号（事业单位脱产学历教育服务期违约责任，第7期收录）。</div>
+  </div>
+
+  <!-- 六、法答网精选答问 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">💬</span>六、法答网精选答问</div>
+    <div class="empty-note">
+      本期暂无新增法答网精选答问。最新批次仍为第三十九批·立案审判专题（2026年10月29日发布，court.gov.cn，第16期收录）。<br><br>
+      ⚠️ 核实说明：近日多个媒体平台（澎湃新闻等）转载"法答网精选答问——工伤保险待遇专题"，经比对系2023年3月人民法院报"法答网精选答问（第十八批）"旧文（内容涵盖工作原因/时间/场所认定、建筑企业项目参保、冒名入职工伤待遇等5问），并非新批次发布，未在 court.gov.cn 新近刊出，本刊不予收录计入，谨防误引。
+    </div>
+  </div>
+
+  <!-- 七、司法文件与其他司法动态 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📋</span>七、司法文件（单列，不计入司法解释统计）</div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🧊</span>
+        <div>
+          <div class="card-title">《最高人民检察院、公安部关于依法加强刑事诉讼查封、扣押、冻结等强制措施监督工作的意见》<span class="card-tag red">司法文件·非法释</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="meta-item">发文机关：<strong>最高人民检察院、公安部</strong></span>
+          <span class="meta-item">印发日期：<strong>2026年11月20日</strong></span>
+          <span class="meta-item">公开发布：<strong>2026年12月2日</strong></span>
+          <span class="meta-item">性质：<strong>司法文件（无"法释"文号，不计入司法解释件数）</strong></span>
+        </div>
+        <div class="points-title">核心要点</div>
+        <ul class="points">
+          <li><strong>全流程监督体系</strong>：聚焦涉及公民财产权益的"查扣冻"强制措施，系统构建事前审查、事中监督、事后纠正的全流程监督体系，落实党的二十届三中、四中全会"强化产权执法司法保护、加强对查扣冻等强制措施的司法监督"要求。</li>
+          <li><strong>"五个并重"与"四个严格区分"（第二条至第四条）</strong>：坚持惩罚犯罪与保障人权、保障人身权与保障财产权、实体公正与程序公正、公平正义与诉讼效率、规范适用与加强监督并重；严格区分违法所得与合法财产、本人与家庭成员财产、个人与单位财产、涉案人与案外人财产；不得查封、扣押、冻结与案件无关的财物。</li>
+          <li><strong>公安机关执法监督（第六条至第十二条）</strong>：严禁在立案之前采取查扣冻措施（法律另有规定除外）；法律文书一律在执法办案信息系统开具；不得超权限、超范围、超数额、超时限查扣冻；异地查扣冻须办案协作；采取措施后应及时甄别核实，不应采取措施的查明后三日以内解除、变更。</li>
+          <li><strong>检察机关法律监督（第十三条至第二十二条）</strong>：人民检察院依法对查扣冻措施的合法性进行审查、对适当性进行审查（当事人及利害关系人提出异议的应当审查）；明确审查起诉环节涉案财物清单全面移送、续封续冻届满前及时决定等程序要求。</li>
+          <li><strong>监督纠正与权利救济（第二十三条至第二十七条及以后）</strong>：合法性审查九项重点与适当性审查五项重点；检察书面纠正意见后公安机关十五日以内书面通知纠正情况；设置申诉、控告渠道及权利义务告知制度，利害关系人可对查扣冻财物提出权属异议。</li>
+        </ul>
+        <div class="impact">
+          <strong>实务影响（以下为律师工作提示，非条文原文）</strong>
+          该意见是刑事辩护中主张解除、变更查扣冻措施的新抓手：涉案企业及个人可援引"适当性审查"标准（查扣冻数额与涉案金额基本相当、不得整体冻结、保留必要生活费用等）提出异议；对超期、超范围查扣冻及撤案后未及时解除情形，可依意见向检察机关申请监督。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="icon">🗞️</span>八、其他动态</div>
+    <div class="card">
+      <div class="card-body">
+        <ul class="points">
+          <li><strong>12月2日，最高人民法院发布9件破产审判领域典型案例</strong>——涉破产程序中债权人利益保护、重整拯救等裁判规则，涉企业破产重整业务可关注（来源见文末标注）。</li>
+          <li><strong>12月1日，最高人民检察院发布6件未成年人民事权益保护典型案例</strong>（最高检官网12月1日发布，含支持起诉维护特定群体权益等主题）。</li>
+          <li><strong>11月28日、29日，最高人民法院分批发布第十一批新时代人民法庭建设案例</strong>（"打造枫桥式人民法庭 促推诉源治理"主题，聚焦服务保障"三农"工作，分三批发布）。</li>
+          <li><strong>上期补遗①</strong>：11月27日，最高人民法院发布6件人民法院治理欠薪典型案例，坚决筑牢劳动者工资报酬权益司法防线（第20期截稿当日发布，未及收录）。</li>
+          <li><strong>上期补遗②</strong>：11月23日，最高人民法院、中国侨联联合发布5件侨益司法保护典型案例——含运用"五侨协同"机制化解十余年侨房纠纷、商事调解+司法确认化解跨境涉侨纠纷等。</li>
+          <li><strong>立法动态</strong>：截至本期发布，委员长会议尚未公告常委会第二十六次会议议程；生态环境法典草案、民族团结进步促进法草案、国家发展规划法草案已由常委会第二十五次会议决定提请2027年3月5日召开的十四届全国人大四次会议审议。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="icon">📅</span>九、生效日历</div>
+    <div class="source-block">
+      <table class="mini-table">
+        <tr><th style="width:130px;">生效日期</th><th>文件</th><th style="width:110px;">状态</th></tr>
+        <tr><td>2026年12月1日</td><td>国务院令第849号《事业单位登记管理条例》；国务院令第847号《审计法实施条例》（修订）</td><td>已施行</td></tr>
+        <tr><td>2026年12月1日</td><td>法释〔2026〕20号妨害兴奋剂管理刑事解释（原法释〔2019〕16号同日废止）</td><td>已施行</td></tr>
+        <tr><td>2027年1月1日</td><td>《中华人民共和国检察公益诉讼法》《中华人民共和国南极活动与环境保护法》（主席令第86、87号）；<strong>国务院令第852号《跨境赌博防治条例》（本期新增）</strong>；国务院令第850号《中医药传统知识保护条例》；国务院令第848号《基金会管理条例》（修订）；商标法（2026修订）</td><td>待施行</td></tr>
+        <tr><td>2027年3月22日</td><td>《中华人民共和国水法》（修订，主席令第88号）</td><td>待施行</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 十、往期回顾 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🗂️</span>十、往期回顾</div>
+    <div class="link-card">
+      <span class="link-date">2026年11月27日 · 第20期</span>
+      <span class="link-desc">法释〔2026〕20号妨害兴奋剂管理刑事解释；最高检第64批指导性案例（检例262—266号）；最高检服务新质生产力典型案例</span>
+      <a class="link-btn" href="2026-11-27.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年11月20日 · 第19期</span>
+      <span class="link-desc">党内法规《中国共产党地方委员会工作条例》修订（十条禁止+终身追责）；"两高一部"拒执罪典型案例5件；空窗周</span>
+      <a class="link-btn" href="2026-11-20.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年11月13日 · 第18期</span>
+      <span class="link-desc">主席令第86—91号闭环；国务院令第850号中医药传统知识保护条例、第848号基金会管理条例修订；继承编解释（二）征求意见稿单列</span>
+      <a class="link-btn" href="2026-11-13.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年11月6日 · 第17期</span>
+      <span class="link-desc">常委会第25次会议通过检察公益诉讼法、反跨境腐败法、南极法、水法修订；国务院令第849、851号；法答网第三十九批</span>
+      <a class="link-btn" href="2026-11-06.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年10月30日 · 第16期（补发）</span>
+      <span class="link-desc">事业单位登记管理条例（国务院令第849号）；法答网第三十九批立案审判专题；常委会第25次会议预告</span>
+      <a class="link-btn" href="2026-10-30.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年10月23日 · 第15期</span>
+      <span class="link-desc">人民法院司法责任追究条例（法发〔2026〕11号）；常委会第25次会议议程预告</span>
+      <a class="link-btn" href="2026-10-23.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年10月16日 · 第14期</span>
+      <span class="link-desc">集成电路布图设计保护条例10/15施行；10月新规集中施行期提示</span>
+      <a class="link-btn" href="2026-10-16.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年10月9日 · 第13期</span>
+      <span class="link-desc">法释〔2026〕19号民刑交叉司法解释；国务院令第846、847号</span>
+      <a class="link-btn" href="2026-10-09.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年9月11日 · 第12期</span>
+      <span class="link-desc">涉人工智能纠纷审理意见；房企破产座谈会纪要；国务院令第845号</span>
+      <a class="link-btn" href="2026-09-11.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年8月28日 · 第11期</span>
+      <span class="link-desc">一次会议通过5部法律（医保法、耕地保护法、农业法、国防动员法、律师法修正）</span>
+      <a class="link-btn" href="2026-08-28.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年8月21日 · 第10期</span>
+      <span class="link-desc">住房公积金管理条例大修（国务院令第844号）；著作权司法解释修改</span>
+      <a class="link-btn" href="2026-08-21.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年8月14日 · 第9期</span>
+      <span class="link-desc">国务院令第843号修改废止12+3部行政法规；生态环境法治"大日"预告</span>
+      <a class="link-btn" href="2026-08-14.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年8月7日 · 第8期</span>
+      <span class="link-desc">生态环境法典三件配套司法解释；事业单位服务期批复；国务院令第841、842号</span>
+      <a class="link-btn" href="2026-08-07.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年7月31日 · 第7期</span>
+      <span class="link-desc">法释〔2026〕14号批复：事业单位脱产学历教育服务期违约责任；国办发〔2026〕22号行政复议程序规定</span>
+      <a class="link-btn" href="2026-07-31.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年7月24日 · 第6期</span>
+      <span class="link-desc">法释〔2026〕14号批复：事业单位脱产学历教育服务期违约责任；国办发〔2026〕22号行政复议程序规定</span>
+      <a class="link-btn" href="2026-07-24.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年7月10日 · 第5期</span>
+      <span class="link-desc">法释〔2026〕13号修改内幕交易、泄露内幕信息刑事案件司法解释</span>
+      <a class="link-btn" href="2026-07-10.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年7月3日 · 第4期</span>
+      <span class="link-desc">社会救助法、民用航空法（增设低空经济专章）等3部法律7月1日集中施行</span>
+      <a class="link-btn" href="2026-07-03.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年6月26日 · 第3期</span>
+      <span class="link-desc">商标法四十余年首次全面修订、注册会计师法修改；法释〔2026〕12号建工合同解释（二）；法答网第38批</span>
+      <a class="link-btn" href="2026-06-26.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年6月22日 · 第2期</span>
+      <span class="link-desc">7月1日重大施行窗口：民族团结进步促进法、对外投资规定、行政复议法实施条例等同日生效</span>
+      <a class="link-btn" href="2026-06-22.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年6月12日 · 第1期</span>
+      <span class="link-desc">国务院令第837号《对外投资规定》、第839号《矿产资源法实施条例》等2件行政法规</span>
+      <a class="link-btn" href="2026-06-12.html" target="_blank">打开完整报告</a>
+    </div>
+  </div>
+
+  <!-- 来源标注 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🔗</span>来源标注</div>
+    <div class="source-block">
+      <p style="margin-bottom:12px;color:var(--text-light);">获取方式标签说明：<span class="tag tag-search">WebSearch</span> 搜索引擎检索 <span class="tag tag-fetch">WebFetch</span> 官方页面抓取 <span class="tag tag-portal">Portal列表</span> 官网栏目列表核实</p>
+
+      <div class="source-item">
+        <span class="tag tag-fetch">WebFetch</span> <span class="s-name">国务院令第852号《跨境赌博防治条例》全文（7章34条，条文要点与施行日期均据全文核实）</span><br>
+        中国政府网（gov.cn），2026年11月30日公布<br>
+        <span class="s-url">https://www.gov.cn/zhengce/content/202611/content_7087643.htm</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-search">WebSearch</span> <span class="s-name">司法部、公安部负责人就《跨境赌博防治条例》答记者问（出台背景、总体思路）</span><br>
+        中华人民共和国司法部官网，2026年11月30日<br>
+        <span class="s-url">https://www.moj.gov.cn/pub/sfbgw/zwxxgk/fdzdgknr/fdzdgknrjdhy/202611/t20261130_542444.html</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-fetch">WebFetch</span> <span class="s-name">《最高人民检察院、公安部关于依法加强刑事诉讼查封、扣押、冻结等强制措施监督工作的意见》发布消息及意见全文（印发日期2026-11-20、公开发布2026-12-02）</span><br>
+        最高人民检察院官网，2026年12月2日<br>
+        <span class="s-url">https://www.spp.gov.cn/spp/xwfbh/wsfbt/202612/t20261202_742249.shtml</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-portal">Portal列表</span> <span class="s-name">主席令最新编号核实（第86—91号，2026年11月6日签署；此后无新增）</span><br>
+        人民网"习近平系列重要讲话数据库"（《人民日报》2026年11月7日第02版转载）<br>
+        <span class="s-url">https://jhsjk.people.cn/article/40829531</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-portal">Portal列表</span> <span class="s-name">最高检"重点推荐/最高检新闻"栏目核实：12月1日发布6件未成年人民事权益保护典型案例、12月2日联合发布查扣冻监督意见；无新司法解释</span><br>
+        最高人民检察院官网栏目列表<br>
+        <span class="s-url">https://www.spp.gov.cn/gjybs/</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-search">WebSearch</span> <span class="s-name">最高人民法院12月2日发布9件破产审判领域典型案例（早间新闻汇总线索）</span><br>
+        "学习强国"平台早间新闻概览（2026年12月3日刊）<br>
+        <span class="s-url">https://www.xuexi.cn/（早间新闻概览栏目）</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-fetch">WebFetch</span> <span class="s-name">最高法治理欠薪典型案例（11-27）、第十一批新时代人民法庭建设案例（11-28/29）、侨益司法保护典型案例（11-23）动态线索</span><br>
+        中国法院网"每周法治热点"（2026年11月27日—12月3日汇总期）<br>
+        <span class="s-url">https://www.chinacourt.cn/article/detail/2026/11/id/9591823.shtml</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-search">WebSearch</span> <span class="s-name">最高人民法院、中国侨联联合发布侨益司法保护典型案例（5件，2026-11-23，court.gov.cn 原文页经第三方转载核实）</span><br>
+        最高人民法院官网（原文页）<br>
+        <span class="s-url">https://www.court.gov.cn/zixun/xiangqing/518291.html</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-search">WebSearch</span> <span class="s-name">法答网"工伤保险待遇专题"旧文核实（系2023年3月人民法院报第十八批，非新批次）</span><br>
+        澎湃新闻转载页（内载人民法院报2023年3月1日版面图佐证）<br>
+        <span class="s-url">https://m.thepaper.cn/newsDetail_forward_30782103</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-portal">Portal列表</span> <span class="s-name">法答网精选答问最新批次核实（第三十九批·立案审判专题，2026-10-29，仍为最新）</span><br>
+        最高人民法院官网原文页（第16期已收录）<br>
+        <span class="s-url">https://www.court.gov.cn/zixun/xiangqing/515511.html</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="brand">联慧东城法规觅踪 · 第21期</div>
+    <div>编制：腾讯云 ｜ WorkBuddy</div>
+  </div>
+</div>
+</body>
+</html>
