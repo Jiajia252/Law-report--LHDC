@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>联慧东城法规觅踪 | 2026年12月18日</title>
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --primary-light: #2c5282;
+    --accent: #c5953b;
+    --accent-light: #f0e0c0;
+    --bg: #f5f3ef;
+    --card-bg: #ffffff;
+    --text: #2d3748;
+    --text-light: #718096;
+    --border: #e2e8f0;
+    --danger-bg: #fff5f5;
+    --danger-border: #fc8181;
+    --danger-text: #c53030;
+    --highlight-bg: #fef3e2;
+    --highlight-border: #f0a030;
+    --info-bg: #ebf8ff;
+    --info-border: #90cdf4;
+    --info-text: #2b6cb0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .header-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .header-subtitle { font-size: 16px; opacity: 0.85; }
+  .header-date { font-size: 14px; opacity: 0.7; margin-top: 12px; }
+
+  .section { margin-bottom: 32px; }
+  .section-title {
+    font-size: 20px; font-weight: 700;
+    color: var(--primary);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .icon { font-size: 24px; }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .overview-item {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .overview-item .num {
+    font-size: 32px; font-weight: 700;
+    color: var(--primary);
+  }
+  .overview-item .label {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+  .overview-item.highlight .num { color: var(--danger-text); }
+
+  .highlight-card {
+    background: var(--highlight-bg);
+    border: 2px solid var(--highlight-border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+  .highlight-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--danger-text);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .highlight-desc {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.8;
+  }
+  .highlight-desc strong { color: var(--danger-text); }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .card-header {
+    background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .card-icon { font-size: 28px; line-height: 1; flex-shrink: 0; }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.5;
+  }
+  .card-tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+    font-weight: 400;
+  }
+  .card-tag.blue { background: var(--info-bg); color: var(--info-text); }
+  .card-tag.red { background: var(--danger-bg); color: var(--danger-text); }
+  .card-body { padding: 16px 20px; }
+  .card-meta {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .card-meta .meta-item strong { color: var(--primary); }
+  .points-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--accent);
+    margin: 8px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .points { list-style: none; }
+  .points li {
+    font-size: 14px;
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .points li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .impact {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--info-bg);
+    border-left: 3px solid var(--info-border);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--info-text);
+  }
+  .impact strong { display: block; margin-bottom: 2px; }
+  .empty-note {
+    background: var(--card-bg);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+  }
+
+  .link-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.15s ease;
+  }
+  .link-card:hover { border-color: var(--accent); }
+  .link-date { font-weight: 700; color: var(--primary); font-size: 14px; flex-shrink: 0; }
+  .link-desc { font-size: 13px; color: var(--text-light); flex: 1; }
+  .link-btn {
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .link-btn:hover { background: var(--primary-light); }
+
+  .source-block {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 13px;
+  }
+  .source-item { margin-bottom: 10px; padding-left: 14px; border-left: 3px solid var(--border); }
+  .source-item .s-name { font-weight: 700; color: var(--primary); }
+  .source-item .s-url { word-break: break-all; color: var(--info-text); }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px; color: #fff; margin: 0 2px; }
+  .tag-search { background: #3182ce; }
+  .tag-fetch { background: #38a169; }
+  .tag-portal { background: #d69e2e; }
+
+  .mini-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .mini-table th, .mini-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  .mini-table th { background: #f7fafc; color: var(--primary); font-weight: 700; }
+
+  .footer {
+    text-align: center;
+    padding: 30px 0 10px;
+    color: var(--text-light);
+    font-size: 13px;
+  }
+  .footer .brand { color: var(--primary); font-weight: 700; }
+
+  @media (max-width: 600px) {
+    .header-title { font-size: 22px; }
+    .link-card { flex-direction: column; align-items: flex-start; }
+    .link-btn { width: 100%; text-align: center; }
+    .mini-table { font-size: 12px; }
+  }
+
+  /* ===== 打印样式（A4 PDF） ===== */
+  @page { size: A4; margin: 8mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { background: #fff !important; }
+    .container { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    .header, .card, .highlight-card, .empty-note, .link-card, .source-block, .section { break-inside: avoid; page-break-inside: avoid; }
+    .card:hover { transform: none; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .link-btn, .top-nav { display: none !important; }
+    .section { margin-bottom: 20px; }
+    a { text-decoration: none; color: inherit; }
+  }
+
+</style>
+</head>
+<body>
+<div class="container">
+<div class="top-nav" style="margin:0 0 14px;">
+  <a href="index.html" style="display:inline-block;background:#1c4b82;color:#fff;padding:8px 20px;border-radius:22px;font-size:13px;text-decoration:none;font-weight:600;">📑 返回总目录（23期一览 · 支持全文检索）</a>
+</div>
+
+  <div class="header">
+    <div class="header-title">⚖️ 联慧东城法规觅踪</div>
+    <div class="header-subtitle">全国人大法律 · 国务院法规 · 司法解释 · 批复 · 法答网精选答问 每周追踪</div>
+    <div class="header-date">第23期 ｜ 2026年12月18日 ｜ 追踪周期：2026年12月11日 — 2026年12月18日</div>
+  </div>
+
+  <!-- 一、本期概览 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📊</span>一、本期概览</div>
+    <div class="overview-grid">
+      <div class="overview-item">
+        <div class="num">0</div>
+        <div class="label">新公布法律</div>
+      </div>
+      <div class="overview-item highlight">
+        <div class="num">1</div>
+        <div class="label">新发布国务院法规</div>
+      </div>
+      <div class="overview-item">
+        <div class="num">0</div>
+        <div class="label">新发布司法解释</div>
+      </div>
+      <div class="overview-item">
+        <div class="num">0</div>
+        <div class="label">新发布批复</div>
+      </div>
+      <div class="overview-item highlight">
+        <div class="num">1</div>
+        <div class="label">新发布法答网精选答问</div>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="highlight-title">🔥 本期重点关注</div>
+      <div class="highlight-desc">
+        ① <strong>国务院令第853号《生产安全事故隐患排查治理条例》</strong>（2026年12月9日公布、12月15日中国政府网发布，2027年1月1日起施行，共6章60条）。这是安全生产领域首部专门规范事故隐患排查治理的行政法规，确立"安全第一、预防为主"治理模式：明确生产经营单位主要负责人（含法定代表人、实际控制人、实际负责人）为第一责任人（第11条）；重点行业及从业人员超100人的单位须建立重大事故隐患排查治理自我监督机制、每月至少检查1次且检查报告保存不少于3年（第19条）；创设重大事故隐患责任倒查制度（第38、39条）；对180日内3次或1年内4次受行政处罚仍存在重大隐患的单位，可提请地方政府关闭并实行主要负责人从业禁限（第56条）——矿山、金属冶炼、建筑施工、运输、危险物品等重点行业企业须对照完成制度与台账准备。
+        <br><br>
+        ② <strong>法答网精选答问（第四十一批）——涉外海事海商专题</strong>（2026年12月17日，最高人民法院官网 court.gov.cn 发布，4 问）。由最高人民法院民四庭答疑专家就涉外海事海商审判前沿疑难问题统一裁判尺度：多式联运经营人责任适用法律的协议排除问题（问题1，海商法第一百零三条）、给付外币案件迟延履行利息的确定（问题2，法释〔2025〕2号批复、法释〔2014〕8号解释）、船员意外宣告死亡后继承人行使船舶优先权的期间（问题3，海商法第二十二条、第二十八条）、全程物流服务合同的性质与管辖认定（问题4，法释〔2012〕3号、法释〔2016〕4号）——涉外贸、航运、多式联运企业须重点对照。
+      </div>
+    </div>
+  </div>
+
+  <!-- 二、全国人大新公布的法律 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🏛️</span>二、全国人大新公布的法律</div>
+    <div class="empty-note">
+      本期暂无新公布法律。<br>
+      经核实，主席令编号最新仍为第九十一号（2026年11月6日签署，涉及免去李乐成工业和信息化部部长职务）；本周（12月11日—12月18日）全国人大常委会未召开会议，无新法律公布。<br>
+      十二月中旬，国家主席根据全国人大常委会决定任免驻外大使（12月2日），属人事任免，不涉及法律公布。截至本期发布，第十四届全国人大常委会第二十六次会议的召开时间与议程尚未公告；刑事诉讼法修正草案、国有资产法草案、金融法草案、可再生能源法修订草案、税收征收管理法修订草案等仍在审议中，本刊将持续追踪。
+    </div>
+  </div>
+
+  <!-- 三、国务院新发布的法律法规 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🏢</span>三、国务院新发布的法律法规</div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">📜</span>
+        <div>
+          <div class="card-title">国务院令第853号《生产安全事故隐患排查治理条例》<span class="card-tag red">本期重点</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="meta-item">发布机关：<strong>国务院</strong></span>
+          <span class="meta-item">令号：<strong>第853号</strong></span>
+          <span class="meta-item">公布日期：<strong>2026年12月9日</strong></span>
+          <span class="meta-item">施行日期：<strong>2027年1月1日</strong></span>
+          <span class="meta-item">篇幅：<strong>6章60条</strong></span>
+        </div>
+        <div class="points-title">核心要点（依条例原文概括，标注条文号）</div>
+        <ul class="points">
+          <li><strong>立法目的与事故隐患界定（第一条、第二条）</strong>：依据安全生产法制定，推动安全生产治理模式向事前预防转型；事故隐患指因安全风险管控措施缺失、失效、弱化，可能导致事故的人的不安全行为、物的不安全状态、作业环境不安全因素和管理上的缺陷。</li>
+          <li><strong>主体责任与责任体系（第四条、第十一条）</strong>：生产经营单位依法落实事故隐患排查治理主体责任；主要负责人（包括法定代表人、实际控制人、实际负责人）是第一责任人，对本单位隐患排查治理工作全面负责；安全生产分管负责人协助履职，其他业务分管负责人对职责范围内事项负责。</li>
+          <li><strong>排查清单与重点排查（第十五条、第十六条）</strong>：单位应结合实际情况编制事故隐患排查清单，明确排查范围、内容、方法、频次；对照相关行业、领域重大事故隐患判定标准，对重大事故隐患进行重点排查。</li>
+          <li><strong>重点行业自我监督机制（第十九条）</strong>：矿山、金属冶炼、建筑施工、运输和危险物品生产经营储存装卸等重点行业领域单位，以及从业人员超过100人的其他生产经营单位，应建立重大事故隐患排查治理自我监督机制，每月至少检查1次并形成经主要负责人签字的检查报告，报告保存不少于3年；主要负责人每季度至少参加1次检查。</li>
+          <li><strong>重大隐患治理闭环（第十七条、第十八条、第三十六条）</strong>：发现重大隐患应立即处理并报告；不能立即消除的应制定治理方案（明确措施、责任、资金、时限、应急预案）；消除后组织验收并于3日内报告；被责令暂时停产停业或停止使用设施设备的，须经监管部门现场审查合格方可恢复。</li>
+          <li><strong>责任倒查与从业禁限（第三十八条、第三十九条、第五十六条）</strong>：对同一单元180日内出现3次及以上同类重大隐患等情形实行责任倒查，成立不少于3人的调查组并于30日内形成报告；存在重大隐患且180日内3次或1年内4次受行政处罚的，提请地方政府予以关闭，主要负责人5年内不得担任任何生产经营单位主要负责人，情节严重的终身不得担任本行业主要负责人。</li>
+        </ul>
+        <div class="impact">
+          <strong>实务影响（以下为企业合规建议，非条文原文）</strong>
+          矿山、金属冶炼、建筑施工、运输、危险物品等重点行业及从业人员超过100人的企业，应在2027年1月1日施行前完成合规准备：编制事故隐患排查清单、建立重大事故隐患自我监督机制与月度检查台账（保存不少于3年）、健全内部报告奖励机制、在全员安全生产责任制中明确各层级排查责任，并由主要负责人切实履行第一责任人职责，防范"180日内3次同类隐患"触发责任倒查及关闭、从业禁限风险。委托第三方技术、管理机构服务的，安全生产责任仍由本单位承担（第二十六条）。
+        </div>
+      </div>
+    </div>
+    <div class="empty-note" style="text-align:left;">
+      📌 同期国务院其他文件：<strong>《国务院关于〈国家重要江河（太湖）流域防洪规划〉的批复》</strong>（国函〔2026〕125号，成文日期12月11日、12月15日发布）——原则同意《太湖流域防洪规划》，提出到2035年流域防洪标准达到100年一遇。该文件为国务院批复（规划类），非行政法规，未计入本刊行政法规统计。
+    </div>
+  </div>
+
+  <!-- 四、司法解释 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📖</span>四、司法解释</div>
+    <div class="empty-note">
+      本期暂无新增司法解释。<br>
+      经核实，本周（12月11日—12月18日）最高人民法院未发布新的"法释〔2026〕X号"文件；最新司法解释仍为法释〔2026〕20号《最高人民法院、最高人民检察院关于办理妨害兴奋剂管理等刑事案件适用法律若干问题的解释》（2026年11月25日签署、11月26日发布，12月1日已施行），第20期已完整收录。<br>
+      ⏰ 施行提醒：法释〔2026〕20号已于2026年12月1日起施行，原法释〔2019〕16号《关于审理走私、非法经营、非法使用兴奋剂刑事案件适用法律若干问题的解释》同日废止。
+    </div>
+  </div>
+
+  <!-- 五、批复 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">✉️</span>五、批复</div>
+    <div class="empty-note">本期暂无新增批复。最新批复仍为法释〔2026〕14号（事业单位脱产学历教育服务期违约责任，第7期收录）。</div>
+  </div>
+
+  <!-- 六、法答网精选答问 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">💬</span>六、法答网精选答问</div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">💡</span>
+        <div>
+          <div class="card-title">法答网精选答问（第四十一批）——涉外海事海商专题<span class="card-tag red">本期重点</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="meta-item">发布机关：<strong>最高人民法院</strong></span>
+          <span class="meta-item">发布日期：<strong>2026年12月17日</strong></span>
+          <span class="meta-item">题量：<strong>4 问</strong></span>
+          <span class="meta-item">答疑专家：<strong>最高人民法院民四庭</strong></span>
+        </div>
+        <div class="points-title">核心要点（依答疑意见原文概括，标注所引条文号）</div>
+        <ul class="points">
+          <li><strong>问题1｜依据海商法第一百零三条确定的应适用法律能否被当事人协议排除（海商法第一百零三条、《涉外民事关系法律适用法》、《全国法院涉外商事海事审判工作座谈会会议纪要》第68条）</strong>：我国对国际货物多式联运采"网状责任制"，赔偿责任、责任限额和时效依调整该区段运输方式的有关法律确定。当事人意思自治应予尊重，有权就多式联运合同整体适用的法律及各区段适用的法律分别作出选择；当事人仅就整体选择中国法律、未对各区段单独选择，且货损发生于国外某一区段的，仍应依海商法第一百零三条适用该国调整该区段运输方式的法律。</li>
+          <li><strong>问题2｜金钱给付案件中给付外币的迟延履行利息如何确定（民法典第五百七十七条、第五百八十五条、第五百一十条，法释〔2025〕2号批复，法释〔2014〕8号解释第一条第二款、第五条）</strong>：有约定的按约定，但约定利率超过准据法规定上限的，依外币逾期付款利息批复第一条对超过部分不予支持；没有约定或约定不明、依民法典第五百一十条仍不能确定的，依批复第二条按币种分别确定参考利率（美元参考央行《中国货币政策执行报告》美元贷款平均利率，欧元参考EURIBOR、英镑参考SONIA、日元参考TONA等，港澳台货币分别参考相应利率）；执行中给付外币的，一般债务利息按生效文书确定的方法计算，加倍部分债务利息按日万分之一点七五计算，申请执行人主张以人民币计算的应予准许。</li>
+          <li><strong>问题3｜船员因意外事件被宣告死亡后继承人行使船舶优先权的期间认定（民法典第四十八条、第一千一百二十一条、第五百七十条、第五百七十二条，海商法第二十二条第一款第二项、第二十八条）</strong>：因意外事件下落不明的，意外事件发生之日视为死亡日期，亦为继承开始之日；船舶营运中人身伤亡赔偿请求具有船舶优先权，优先权与赔偿请求同日产生。继承人应依海商法第二十八条自优先权产生之日起一年内通过法院扣押船舶行使，该一年期限不得中止或中断；继承人难以确定致赔偿金无法支付的，债务人可依法提存。</li>
+          <li><strong>问题4｜司法实践中如何认定全程物流服务合同的性质（法释〔2012〕3号第二条、民法典第四百六十七条第一款、法释〔2016〕4号第110条）</strong>：全程物流服务合同通常含运输、仓储、报关、分段运输、末端派送等多环节义务，属混合合同（无名合同）；应针对诉争具体事项和环节认定具体法律关系，分别适用或参照适用相应规范。依海事法院受理案件范围规定第110条，包含海运环节的由海事法院专门管辖，不包含海运环节的由地方人民法院管辖。</li>
+        </ul>
+        <div class="impact">
+          <strong>实务影响（以下为企业合规建议，非条文原文）</strong>
+          涉外贸、航运、多式联运的企业订立合同时，应就多式联运合同整体及各运输区段分别明确适用的法律，避免仅约定整体适用中国法而在国外区段发生货损时产生适用争议；外币给付合同应明确逾期利息计算标准并注意准据法上限；船员人身伤亡赔偿中，继承人须在船舶优先权产生之日起一年内及时申请扣押船舶，避免期间届满失权；订立全程物流服务合同的，应就运输、仓储、报关等各环节分别明确权利义务，并据是否包含海运环节预判管辖法院。
+        </div>
+      </div>
+    </div>
+    <div class="empty-note" style="text-align:left;">
+      📌 说明：本批答问系 court.gov.cn 原文发布（2026-12-17），本刊据原文概括，未引用任何媒体转载或非官方解读；答疑意见仅供学习、研究和参考使用。
+    </div>
+  </div>
+
+  <!-- 七、司法文件与其他司法动态 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📋</span>七、司法文件（单列，不计入司法解释统计）</div>
+    <div class="empty-note">
+      本期暂无新增司法文件。<br>
+      经核实，本周（12月11日—12月18日）最高人民法院未发布新的"法发〔2026〕X号"等司法文件；最近一件仍为《最高人民法院关于进一步加强人民法庭规范化建设的意见》（2026年11月20日发布）。
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="icon">🗞️</span>八、其他动态</div>
+    <div class="card">
+      <div class="card-body">
+        <ul class="points">
+          <li><strong>12月18日，最高人民检察院发布9件检察机关深入开展"检护民生"工作典型案例</strong>——以"持续做实'检护民生'，全力守护民生福祉"为主题，涵盖拒不支付劳动报酬刑事检察监督、劳动争议民事检察监督、欠薪行政非诉执行检察监督、扬尘污染行政公益诉讼，以及非法控制计算机信息系统工具、侵犯知识产权、侵犯未成年人个人信息、司法救助衔接社会救助等案件（来源见文末标注）。</li>
+          <li><strong>12月17日，最高人民检察院发布7件未成年人保护公益诉讼典型案例</strong>——聚焦校园饮水安全、未成年人医美、成瘾性药物滥用、游乐设施安全、个人信息保护、未成年人人格权保护、新兴业态治理等热点问题，覆盖民事公益诉讼、行政公益诉讼及两类诉讼综合适用（来源见文末标注）。</li>
+          <li><strong>12月16日，最高检召开会议强调"维护高水平安全、服务高质量发展、促进高效能治理"</strong>；同日，全国检察机关知识产权检察工作会议在西安召开，部署加强知识产权检察综合履职。</li>
+          <li><strong>12月14日，最高人民检察院召开党组（扩大）会议，传达学习中央经济工作会议精神</strong>；同日举办跨境电诈案件庭审观摩交流活动。</li>
+          <li><strong>12月12日，全国检察机关"人工智能+大数据法律监督"实战练兵活动启动</strong>，推动检察机关数字赋能法律监督。</li>
+          <li><strong>立法动态</strong>：截至本期发布，全国人大常委会第二十六次会议议程尚未公告；刑事诉讼法修正草案、国有资产法草案、金融法草案等继续推进，本刊将持续追踪。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="icon">📅</span>九、生效日历</div>
+    <div class="source-block">
+      <table class="mini-table">
+        <tr><th style="width:130px;">生效日期</th><th>文件</th><th style="width:110px;">状态</th></tr>
+        <tr><td>2026年12月1日</td><td>国务院令第849号《事业单位登记管理条例》；国务院令第847号《审计法实施条例》（修订）；法释〔2026〕20号妨害兴奋剂管理刑事解释（原法释〔2019〕16号同日废止）</td><td>已施行</td></tr>
+        <tr><td>2027年1月1日</td><td>《中华人民共和国检察公益诉讼法》《中华人民共和国南极活动与环境保护法》（主席令第86、87号）；国务院令第852号《跨境赌博防治条例》；国务院令第850号《中医药传统知识保护条例》；国务院令第848号《基金会管理条例》（修订）；国务院令第853号《生产安全事故隐患排查治理条例》（本期新增）；商标法（2026修订）</td><td>待施行</td></tr>
+        <tr><td>2027年3月22日</td><td>《中华人民共和国水法》（修订，主席令第88号）</td><td>待施行</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 十、往期回顾 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🗂️</span>十、往期回顾</div>
+    <div class="link-card">
+      <span class="link-date">2026年12月11日 · 第22期</span>
+      <span class="link-desc">法答网精选答问第四十批专利司法保护专题（6问）；最高法修订应知应会党内法规和国家法律清单（2026年版）</span>
+      <a class="link-btn" href="2026-12-11.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年12月4日 · 第21期</span>
+      <span class="link-desc">国务院令第852号《跨境赌博防治条例》（2027年1月1日施行）；最高检、公安部"查扣冻"强制措施监督意见（司法文件·非法释）</span>
+      <a class="link-btn" href="2026-12-04.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年11月27日 · 第20期</span>
+      <span class="link-desc">法释〔2026〕20号妨害兴奋剂管理刑事解释；最高检第64批指导性案例（检例262—266号）；最高检服务新质生产力典型案例</span>
+      <a class="link-btn" href="2026-11-27.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年11月20日 · 第19期</span>
+      <span class="link-desc">党内法规《中国共产党地方委员会工作条例》修订（十条禁止+终身追责）；"两高一部"拒执罪典型案例5件；空窗周</span>
+      <a class="link-btn" href="2026-11-20.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年11月13日 · 第18期</span>
+      <span class="link-desc">主席令第86—91号闭环；国务院令第850号中医药传统知识保护条例、第848号基金会管理条例修订；继承编解释（二）征求意见稿单列</span>
+      <a class="link-btn" href="2026-11-13.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年11月6日 · 第17期</span>
+      <span class="link-desc">常委会第25次会议通过检察公益诉讼法、反跨境腐败法、南极法、水法修订；国务院令第849、851号；法答网第三十九批</span>
+      <a class="link-btn" href="2026-11-06.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年10月30日 · 第16期（补发）</span>
+      <span class="link-desc">事业单位登记管理条例（国务院令第849号）；法答网第三十九批立案审判专题；常委会第25次会议预告</span>
+      <a class="link-btn" href="2026-10-30.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年10月23日 · 第15期</span>
+      <span class="link-desc">人民法院司法责任追究条例（法发〔2026〕11号）；常委会第25次会议议程预告</span>
+      <a class="link-btn" href="2026-10-23.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年10月16日 · 第14期</span>
+      <span class="link-desc">集成电路布图设计保护条例10/15施行；10月新规集中施行期提示</span>
+      <a class="link-btn" href="2026-10-16.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年10月9日 · 第13期</span>
+      <span class="link-desc">法释〔2026〕19号民刑交叉司法解释；国务院令第846、847号</span>
+      <a class="link-btn" href="2026-10-09.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年9月11日 · 第12期</span>
+      <span class="link-desc">涉人工智能纠纷审理意见；房企破产座谈会纪要；国务院令第845号</span>
+      <a class="link-btn" href="2026-09-11.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年8月28日 · 第11期</span>
+      <span class="link-desc">一次会议通过5部法律（医保法、耕地保护法、农业法、国防动员法、律师法修正）</span>
+      <a class="link-btn" href="2026-08-28.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年8月21日 · 第10期</span>
+      <span class="link-desc">住房公积金管理条例大修（国务院令第844号）；著作权司法解释修改</span>
+      <a class="link-btn" href="2026-08-21.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年8月14日 · 第9期</span>
+      <span class="link-desc">国务院令第843号修改废止12+3部行政法规；生态环境法治"大日"预告</span>
+      <a class="link-btn" href="2026-08-14.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年8月7日 · 第8期</span>
+      <span class="link-desc">生态环境法典三件配套司法解释；事业单位服务期批复；国务院令第841、842号</span>
+      <a class="link-btn" href="2026-08-07.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年7月31日 · 第7期</span>
+      <span class="link-desc">法释〔2026〕14号批复：事业单位脱产学历教育服务期违约责任；国办发〔2026〕22号行政复议程序规定</span>
+      <a class="link-btn" href="2026-07-31.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年7月24日 · 第6期</span>
+      <span class="link-desc">法释〔2026〕14号批复：事业单位脱产学历教育服务期违约责任；国办发〔2026〕22号行政复议程序规定</span>
+      <a class="link-btn" href="2026-07-24.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年7月10日 · 第5期</span>
+      <span class="link-desc">法释〔2026〕13号修改内幕交易、泄露内幕信息刑事案件司法解释</span>
+      <a class="link-btn" href="2026-07-10.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年7月3日 · 第4期</span>
+      <span class="link-desc">社会救助法、民用航空法（增设低空经济专章）等3部法律7月1日集中施行</span>
+      <a class="link-btn" href="2026-07-03.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年6月26日 · 第3期</span>
+      <span class="link-desc">商标法四十余年首次全面修订、注册会计师法修改；法释〔2026〕12号建工合同解释（二）；法答网第38批</span>
+      <a class="link-btn" href="2026-06-26.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年6月22日 · 第2期</span>
+      <span class="link-desc">7月1日重大施行窗口：民族团结进步促进法、对外投资规定、行政复议法实施条例等同日生效</span>
+      <a class="link-btn" href="2026-06-22.html" target="_blank">打开完整报告</a>
+    </div>
+    <div class="link-card">
+      <span class="link-date">2026年6月12日 · 第1期</span>
+      <span class="link-desc">国务院令第837号《对外投资规定》、第839号《矿产资源法实施条例》等2件行政法规</span>
+      <a class="link-btn" href="2026-06-12.html" target="_blank">打开完整报告</a>
+    </div>
+  </div>
+
+  <!-- 来源标注 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🔗</span>来源标注</div>
+    <div class="source-block">
+      <p style="margin-bottom:12px;color:var(--text-light);">获取方式标签说明：<span class="tag tag-search">WebSearch</span> 搜索引擎检索 <span class="tag tag-fetch">WebFetch</span> 官方页面抓取 <span class="tag tag-portal">Portal列表</span> 官网栏目列表核实</p>
+
+      <div class="source-item">
+        <span class="tag tag-fetch">WebFetch</span> <span class="s-name">法答网精选答问（第四十一批）——涉外海事海商专题全文（4 问，发布日期及答疑意见、所引条文号均据 court.gov.cn 原文核实）</span><br>
+        最高人民法院官网（court.gov.cn），2026年12月17日 08:41:23<br>
+        <span class="s-url">https://www.court.gov.cn/zixun/xiangqing/520511.html</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-portal">Portal列表</span> <span class="s-name">法答网精选答问最新批次核实（第四十一批·涉外海事海商专题，2026-12-17；第四十批为 2026-12-10，第四十一批为最新）</span><br>
+        最高人民法院官网搜索栏目列表<br>
+        <span class="s-url">https://www.court.gov.cn/search.html?content=法答网精选答问&amp;page=1</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-fetch">WebFetch</span> <span class="s-name">国务院令第853号《生产安全事故隐患排查治理条例》全文（6章60条，2026年12月9日公布，2027年1月1日施行；核心要点所引条文号均出自条例原文）</span><br>
+        中国政府网（gov.cn），2026年12月15日发布<br>
+        <span class="s-url">https://www.gov.cn/zhengce/content/202612/content_7088989.htm</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-fetch">WebFetch</span> <span class="s-name">《国务院关于〈国家重要江河（太湖）流域防洪规划〉的批复》（国函〔2026〕125号，成文12月11日、发布12月15日，规划类批复非行政法规）</span><br>
+        中国政府网（gov.cn）<br>
+        <span class="s-url">https://www.gov.cn/zhengce/content/202612/content_7089018.htm</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-fetch">WebFetch</span> <span class="s-name">最高检9件"检护民生"工作典型案例（12月18日发布，第五十四次检察开放日）</span><br>
+        最高人民检察院官网（spp.gov.cn），2026年12月18日<br>
+        <span class="s-url">https://www.spp.gov.cn/xwfbh/wsfbt/202612/t20261218_743558.shtml</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-fetch">WebFetch</span> <span class="s-name">最高检7件未成年人保护公益诉讼典型案例（12月17日发布）</span><br>
+        最高人民检察院官网（spp.gov.cn），2026年12月17日<br>
+        <span class="s-url">https://www.spp.gov.cn/xwfbh/wsfbt/202612/t20261217_743465.shtml</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-portal">Portal列表</span> <span class="s-name">最高检本周其他动态（12月12日"人工智能+大数据法律监督"实战练兵、12月14日党组扩大会、12月16日知识产权检察工作会议）核实</span><br>
+        最高人民检察院官网"最高检新闻"栏目列表<br>
+        <span class="s-url">https://www.spp.gov.cn/gjybs/</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-fetch">WebFetch</span> <span class="s-name">主席令最新编号核实（第86—91号，2026年11月6日签署；本周全国人大常委会未召开会议，无新法律公布）</span><br>
+        中国人大网"权威发布"栏目<br>
+        <span class="s-url">http://www.npc.gov.cn/npc/c2/c30834/index.html</span>
+      </div>
+      <div class="source-item">
+        <span class="tag tag-portal">Portal列表</span> <span class="s-name">司法解释最新编号核实（法释〔2026〕20号妨害兴奋剂管理刑事解释，12月1日已施行；本周无新法释文件）；司法文件核实（最新为11月20日人民法庭规范化建设意见）</span><br>
+        最高人民法院官网"司法解释""司法文件"栏目列表<br>
+        <span class="s-url">https://www.court.gov.cn/fabu.html</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="brand">联慧东城法规觅踪 · 第23期</div>
+    <div>编制：腾讯云 ｜ WorkBuddy</div>
+  </div>
+</div>
+</body>
+</html>
